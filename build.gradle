@@ -1,0 +1,41 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.github.1980suciono'
+
+version = '1.0.0'
+
+jar {
+    archiveBaseName = 'HttpDispatcherHelper'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+    mavenCentral()
+	maven { url 'https://jitpack.io' } 
+	
+}
+
+dependencies {
+
+	implementation fileTree(dir: 'libs', include: ['*.jar'])
+	
+	implementation 'com.github.1980suciono:HttpHandler2:1.0.7'
+	
+	implementation 'com.github.1980suciono:JobDispatcher:1.0.2'
+}
+
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+}
